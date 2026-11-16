@@ -21,3 +21,28 @@ class Book:
     def get_isbn(self):
         """Getter used by the main program (the ISBN is private)."""
         return self.__isbn
+
+    def display_book_details(self):
+        """Prints the book details."""
+        print("Title:        " + self.__title)
+        print("Author:       " + self.__author)
+        print("ISBN:         " + self.__isbn)
+        print("Date added:   " + self.__date_add)
+        if self.__available:
+            print("Availability: Available")
+        else:
+            print("Availability: Borrowed")
+
+    def borrow_book(self):
+        """Marks the book as borrowed. Returns True if it worked."""
+        if self.__available:
+            self.__available = False
+            return True
+        return False                 # already borrowed
+
+    def return_book(self):
+        """Marks the book as available again. Returns True if it worked."""
+        if not self.__available:
+            self.__available = True
+            return True
+        return False                 # it was not borrowed

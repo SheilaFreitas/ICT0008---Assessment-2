@@ -46,3 +46,14 @@ class Book:
             self.__available = True
             return True
         return False                 # it was not borrowed
+
+    @staticmethod
+    def sort_book_data(books):
+        """Sorts a list of books by ISBN (insertion sort)."""
+        for i in range(1, len(books)):
+            key = books[i]
+            j = i - 1
+            while j >= 0 and books[j].get_isbn() > key.get_isbn():
+                books[j + 1] = books[j]
+                j -= 1
+            books[j + 1] = key

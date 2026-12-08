@@ -35,9 +35,9 @@ class TestBook(unittest.TestCase):
         self.assertTrue(book.borrow_book())
 
     def test_sort_by_isbn(self):
-        books = [make_book("3"), make_book("1"), make_book("2")]
+        books = [make_book("9780000000003"), make_book("9780000000001"), make_book("9780000000002")]
         Book.sort_book_data(books)
-        self.assertEqual([b.get_isbn() for b in books], ["1", "2", "3"])
+        self.assertEqual([b.get_isbn() for b in books], ["9780000000001", "9780000000002", "9780000000003"])
 
 
 if __name__ == "__main__":

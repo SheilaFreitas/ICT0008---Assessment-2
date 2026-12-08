@@ -1,4 +1,5 @@
-# book.py - Book class for the community library system (ICT0008 Assessment 2)
+# book.py - Book class for the community library system (ICT0008 Assessment 2, updated in Assessment 3)
+from datetime import datetime
 
 
 class Book:
@@ -11,7 +12,29 @@ class Book:
         self._date_add = ""         # date the library bought the book (YYYY-MM-DD)
 
     def set_book_details(self, title, author, isbn, available, date_add):
-        """Assigns values to the attributes."""
+        """Checks the values and assigns them to the attributes.
+        Raises TypeError for a wrong data type and ValueError for wrong information."""
+        # Assessment 3 fix: validation added after testing found that wrong data was accepted
+        if not isinstance(title, str):
+            raise TypeError("Title must be text (str)")
+        if not isinstance(author, str):
+            raise TypeError("Author must be text (str)")
+        if not isinstance(isbn, str):
+            raise TypeError("ISBN must be text (str)")
+        if not isinstance(available, bool):
+            raise TypeError("Availability must be True or False (bool)")
+        if not isinstance(date_add, str):
+            raise TypeError("Date added must be text (str) in the format YYYY-MM-DD")
+        if title.strip() == "":
+            raise ValueError("Title cannot be empty")
+        if author.strip() == "":
+            raise ValueError("Author cannot be empty")
+        if not (isbn.isdigit() and len(isbn) in (10, 13)):
+            raise ValueError("ISBN must have 10 or 13 digits")
+        try:
+            datetime.strptime(date_add, "%Y-%m-%d")
+        except ValueError:
+            raise ValueError("Date added must be a real date in the format YYYY-MM-DD")
         self._title = title
         self._author = author
         self._isbn = isbn
